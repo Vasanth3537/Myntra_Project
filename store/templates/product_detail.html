@@ -1,0 +1,49 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<h2 id="name"></h2>
+<p id="brand"></p>
+<p id="price"></p>
+<p id="desc"></p>
+
+<button id="addBtn">Add to Cart</button>
+
+<script>
+const urlParts = window.location.pathname.split("/");
+const productId = urlParts[urlParts.length - 2];
+
+fetch(`/api/products/${productId}/`)
+.then(res => res.json())
+.then(p => {
+    document.getElementById("name").innerText = p.name;
+    document.getElementById("brand").innerText = "Brand: " + (p.brand?.name || "");
+    document.getElementById("price").innerText = "₹" + p.price;
+    document.getElementById("desc").innerText = p.description;
+
+    const variantId = p.variants[0]?.id;
+
+    document.getElementById("addBtn").onclick = () => addToCart(variantId);
+});
+
+function addToCart(variant_id) {
+    const token = localStorage.getItem("access");
+
+    if (!token) {
+        alert("Login first");
+        window.location.href = "/login/";
+        return;
+    }
+
+    fetch("/api/cart/add/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ variant_id: variant_id, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message));
+}
+</script>
+{% endblock %}

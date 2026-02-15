@@ -1,0 +1,121 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">My Bag</h2>
+
+<div id="cartItems" class="space-y-4"></div>
+
+<div class="mt-6 flex justify-end">
+    <a id="checkoutBtn"
+       href="/checkout/"
+       class="bg-pink-600 text-white px-6 py-2 rounded hidden">
+        Proceed to Checkout
+    </a>
+</div>
+
+<script>
+// -------------------------
+// LOAD CART
+// -------------------------
+function loadCart() {
+    const token = localStorage.getItem("access");
+    const cartDiv = document.getElementById("cartItems");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    if (!token) {
+        cartDiv.innerHTML = "<p>Please login to view your bag</p>";
+        checkoutBtn.classList.add("hidden");
+        return;
+    }
+
+    fetch("/api/cart/view/", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        console.log("CART API RESPONSE:", data);
+
+        if (!data || data.length === 0) {
+            cartDiv.innerHTML = "<p>Your bag is empty</p>";
+            checkoutBtn.classList.add("hidden");
+            return;
+        }
+
+        checkoutBtn.classList.remove("hidden");
+
+        let html = "";
+
+        data.forEach(item => {
+            const id = item.id;
+            const qty = item.quantity || 1;
+
+            // ✅ This now matches your serializer
+            const product = item.product || {};
+            const name = product.name || "Product";
+            const price = parseFloat(product.price || 0);
+
+            const image = product.image 
+                ? product.image 
+                : "https://via.placeholder.com/120x160?text=No+Image";
+
+            const total = price * qty;
+
+            html += `
+                <div class="bg-white p-4 shadow rounded flex justify-between items-center gap-4">
+
+                    <div class="flex gap-4">
+                        <img src="${image}"
+                             class="w-24 h-32 object-cover rounded border"/>
+
+                        <div>
+                            <h3 class="font-semibold">${name}</h3>
+                            <p class="text-sm text-gray-500">Qty: ${qty}</p>
+                            <p class="font-bold mt-1">₹${total.toFixed(2)}</p>
+                        </div>
+                    </div>
+
+                    <button onclick="removeItem(${id})"
+                        class="text-red-600 text-sm hover:underline">
+                        Remove
+                    </button>
+                </div>
+            `;
+        });
+
+        cartDiv.innerHTML = html;
+    })
+    .catch(err => {
+        console.error("Cart error:", err);
+        cartDiv.innerHTML = "<p class='text-red-600'>Failed to load cart</p>";
+    });
+}
+
+
+// -------------------------
+// REMOVE ITEM
+// -------------------------
+function removeItem(item_id) {
+    const token = localStorage.getItem("access");
+
+    fetch("/api/cart/remove/", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ item_id })
+    })
+    .then(res => res.json())
+    .then(() => loadCart())
+    .catch(err => console.error("Remove error:", err));
+}
+
+
+// -------------------------
+loadCart();
+</script>
+
+{% endblock %}

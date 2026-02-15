@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Myntra Clone</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-50 font-[Inter]">
+
+<!-- =========================================
+            COMPLETE MYNTRA NAVBAR
+========================================= -->
+<nav class="bg-white border-b sticky top-0 z-50">
+
+  <div class="max-w-7xl mx-auto px-4 h-[72px] flex items-center gap-8">
+
+    <!-- ================= LOGO ================= -->
+    <a href="/" class="text-2xl font-extrabold text-pink-600">
+      Myntra
+    </a>
+
+
+
+    <!-- ================= CATEGORIES ================= -->
+    <div class="hidden md:flex gap-7 text-sm font-semibold tracking-wide relative">
+
+      <!-- ================= MEN ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          MEN
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Topwear</p>
+              <p>T-Shirts</p>
+              <p>Casual Shirts</p>
+              <p>Formal Shirts</p>
+              <p>Jackets</p>
+              <p>Sweatshirts</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Bottomwear</p>
+              <p>Jeans</p>
+              <p>Trousers</p>
+              <p>Shorts</p>
+              <p>Track Pants</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Footwear</p>
+              <p>Sports Shoes</p>
+              <p>Sneakers</p>
+              <p>Sandals</p>
+              <p>Flip Flops</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Sports & Active</p>
+              <p>Tracksuits</p>
+              <p>Jackets</p>
+              <p>Swimwear</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Accessories</p>
+              <p>Wallets</p>
+              <p>Belts</p>
+              <p>Watches</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Travel</p>
+              <p>Bags & Backpacks</p>
+              <p>Luggage</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+
+      <!-- ================= WOMEN ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          WOMEN
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Indian & Fusion Wear</p>
+              <p>Kurtas & Suits</p>
+              <p>Sarees</p>
+              <p>Lehengas</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Western Wear</p>
+              <p>Dresses</p>
+              <p>Tops</p>
+              <p>Jeans</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Footwear</p>
+              <p>Heels</p>
+              <p>Flats</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Beauty</p>
+              <p>Makeup</p>
+              <p>Skincare</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Jewellery</p>
+              <p>Bags</p>
+              <p>Accessories</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Travel</p>
+              <p>Luggage</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+      <!-- ================= KIDS ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          KIDS
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <!-- COLUMN 1 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Boys Clothing</p>
+              <p>T-Shirts</p>
+              <p>Shirts</p>
+              <p>Shorts</p>
+              <p>Jeans</p>
+              <p>Trousers</p>
+              <p>Clothing Sets</p>
+              <p>Ethnic Wear</p>
+              <p>Track Pants & Pyjamas</p>
+              <p>Nightwear</p>
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Girls Clothing</p>
+              <p>Dresses</p>
+              <p>Tops</p>
+              <p>Tshirts</p>
+              <p>Lehenga Choli</p>
+              <p>Kurta Sets</p>
+              <p>Party Wear</p>
+              <p>Dungarees & Jumpsuits</p>
+              <p>Skirts & Shorts</p>
+              <p>Innerwear</p>
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Footwear</p>
+              <p>Casual Shoes</p>
+              <p>Flipflops</p>
+              <p>Sports Shoes</p>
+              <p>Flats</p>
+              <p>Sandals</p>
+              <p>Heels</p>
+              <p>Socks</p>
+
+              <p class="font-bold text-orange-500 mt-4">Toys & Games</p>
+              <p>Learning Toys</p>
+              <p>Soft Toys</p>
+            </div>
+
+            <!-- COLUMN 4 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Infants</p>
+              <p>Bodysuits</p>
+              <p>Rompers & Sleepsuits</p>
+              <p>Clothing Sets</p>
+              <p>Dresses</p>
+              <p>Winter Wear</p>
+              <p>Infant Care</p>
+
+              <p class="font-bold text-orange-500 mt-4">Home & Bath</p>
+              <p>Personal Care</p>
+            </div>
+
+            <!-- COLUMN 5 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Kids Accessories</p>
+              <p>Bags & Backpacks</p>
+              <p>Watches</p>
+              <p>Jewellery</p>
+              <p>Sunglasses</p>
+              <p>Masks & Protective Gear</p>
+              <p>Caps & Hats</p>
+            </div>
+
+            <!-- COLUMN 6 -->
+            <div>
+              <p class="font-bold text-orange-500 mb-2">Brands</p>
+              <p>H&M</p>
+              <p>Max Kids</p>
+              <p>Pantaloons</p>
+              <p>U.S. Polo Kids</p>
+              <p>Mothercare</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+      <!-- ================= HOME ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          HOME
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <!-- COLUMN 1 -->
+            <div>
+              <p class="font-bold text-yellow-600 mb-2">Bed Linen & Furnishing</p>
+              <p>Bed Runners</p>
+              <p>Mattress Protectors</p>
+              <p>Bedsheets</p>
+              <p>Bedding Sets</p>
+              <p>Blankets & Quilts</p>
+              <p>Pillows & Covers</p>
+              <p>Bed Covers</p>
+              <p>Chair Pads & Covers</p>
+              <p>Sofa Covers</p>
+
+              <p class="font-bold text-yellow-600 mt-4">Flooring</p>
+              <p>Floor Runners</p>
+              <p>Carpets</p>
+              <p>Door Mats</p>
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div>
+              <p class="font-bold text-yellow-600 mb-2">Bath</p>
+              <p>Bath Towels</p>
+              <p>Hand Towels</p>
+              <p>Beach Towels</p>
+              <p>Bath Rugs</p>
+              <p>Bath Robes</p>
+              <p>Bathroom Accessories</p>
+              <p>Shower Curtains</p>
+
+              <p class="font-bold text-yellow-600 mt-4">Lamps & Lighting</p>
+              <p>Floor Lamps</p>
+              <p>Ceiling Lamps</p>
+              <p>Wall Lamps</p>
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div>
+              <p class="font-bold text-yellow-600 mb-2">Home Décor</p>
+              <p>Plants & Planters</p>
+              <p>Aromas & Candles</p>
+              <p>Clocks</p>
+              <p>Mirrors</p>
+              <p>Wall Décor</p>
+              <p>Festive Décor</p>
+              <p>Wall Shelves</p>
+              <p>Fountains</p>
+              <p>Showpieces</p>
+
+              <p class="font-bold text-yellow-600 mt-4">Cushions & Covers</p>
+              <p>Curtains</p>
+            </div>
+
+            <!-- COLUMN 4 -->
+            <div>
+              <p class="font-bold text-yellow-600 mb-2">Furniture</p>
+              <p>Home Gift Sets</p>
+
+              <p class="font-bold text-yellow-600 mt-4">Kitchen & Table</p>
+              <p>Table Runners</p>
+              <p>Dinnerware & Serveware</p>
+              <p>Cups & Mugs</p>
+              <p>Bakeware & Cookware</p>
+              <p>Kitchen Storage</p>
+              <p>Bar & Drinkware</p>
+              <p>Table Covers</p>
+            </div>
+
+            <!-- COLUMN 5 -->
+            <div>
+              <p class="font-bold text-yellow-600 mb-2">Storage</p>
+              <p>Bins</p>
+              <p>Hangers</p>
+              <p>Organisers</p>
+              <p>Hooks & Holders</p>
+              <p>Laundry Bags</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+
+      <!-- ================= BEAUTY ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          BEAUTY
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <!-- COLUMN 1 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Makeup</p>
+              <p>Lipstick</p>
+              <p>Lip Gloss</p>
+              <p>Mascara</p>
+              <p>Eyeliner</p>
+              <p>Kajal</p>
+              <p>Eyeshadow</p>
+              <p>Foundation</p>
+              <p>Primer</p>
+              <p>Concealer</p>
+              <p>Nail Polish</p>
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Skincare, Bath & Body</p>
+              <p>Face Moisturiser</p>
+              <p>Cleanser</p>
+              <p>Sunscreen</p>
+              <p>Serum</p>
+              <p>Face Wash</p>
+              <p>Body Lotion</p>
+              <p>Body Wash</p>
+              <p>Hand Cream</p>
+
+              <p class="font-bold text-teal-600 mt-4">Baby Care</p>
+              <p>Masks</p>
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Haircare</p>
+              <p>Shampoo</p>
+              <p>Conditioner</p>
+              <p>Hair Oil</p>
+              <p>Hair Gel</p>
+              <p>Hair Color</p>
+              <p>Hair Serum</p>
+              <p>Hair Accessories</p>
+
+              <p class="font-bold text-teal-600 mt-4">Fragrances</p>
+              <p>Perfume</p>
+              <p>Deodorant</p>
+              <p>Body Mist</p>
+            </div>
+
+            <!-- COLUMN 4 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Appliances</p>
+              <p>Hair Straightener</p>
+              <p>Hair Dryer</p>
+              <p>Epilator</p>
+
+              <p class="font-bold text-teal-600 mt-4">Men's Grooming</p>
+              <p>Trimmers</p>
+              <p>Beard Oil</p>
+              <p>Hair Wax</p>
+
+              <p class="font-bold text-teal-600 mt-4">Beauty Gift & Makeup Set</p>
+              <p>Makeup Kits</p>
+            </div>
+
+            <!-- COLUMN 5 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Premium Beauty</p>
+              <p>Wellness & Hygiene</p>
+            </div>
+
+            <!-- COLUMN 6 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Top Brands</p>
+              <p>Lakme</p>
+              <p>Maybelline</p>
+              <p>L'Oreal</p>
+              <p>Philips</p>
+              <p>Biotique</p>
+              <p>Nivea</p>
+              <p>MAC</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+      <!-- ================= GENZ ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold">
+          GENZ
+        </a>
+
+        <!-- MEGA MENU -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-2xl border w-[1150px] p-10 z-50">
+
+          <div class="grid grid-cols-6 gap-10 text-sm pointer-events-none">
+
+            <!-- COLUMN 1 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Women's Western Wear</p>
+              <p>Dresses Under ₹599</p>
+              <p>Tops Under ₹399</p>
+              <p>Jeans Under ₹599</p>
+              <p>Trousers Under ₹699</p>
+              <p>T-Shirts Under ₹299</p>
+              <p>Shirts Under ₹499</p>
+              <p>Skirts Under ₹499</p>
+              <p>Shorts Under ₹699</p>
+              <p>Jumpsuits Under ₹899</p>
+              <p>Sweaters Under ₹899</p>
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Women's Ethnic Wear</p>
+              <p>Kurtas Under ₹399</p>
+              <p>Kurtis Under ₹499</p>
+              <p>Kurta Sets Under ₹499</p>
+              <p>Ethnic Dresses Under ₹999</p>
+              <p>Palazzos Under ₹799</p>
+
+              <p class="font-bold text-teal-600 mt-4">Lingerie & Loungewear</p>
+              <p>Bras Under ₹399</p>
+              <p>Nightwear Under ₹799</p>
+              <p>Briefs Under ₹599</p>
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Men's Casual Wear</p>
+              <p>T-Shirts Under ₹299</p>
+              <p>Shirts Under ₹499</p>
+              <p>Jeans Under ₹599</p>
+              <p>Trousers Under ₹699</p>
+              <p>Shorts Under ₹599</p>
+              <p>Track Pants Under ₹699</p>
+              <p>Jackets Under ₹899</p>
+              <p>Sweatshirts Under ₹699</p>
+
+              <p class="font-bold text-teal-600 mt-4">Men's Occasion Wear</p>
+              <p>Kurtas Under ₹799</p>
+              <p>Kurta Sets Under ₹999</p>
+            </div>
+
+            <!-- COLUMN 4 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Women's Footwear</p>
+              <p>Heels Under ₹599</p>
+              <p>Flats Under ₹499</p>
+              <p>Casual Shoes Under ₹699</p>
+              <p>Sports Shoes Under ₹999</p>
+              <p>Flip Flops Under ₹799</p>
+
+              <p class="font-bold text-teal-600 mt-4">Men's Footwear</p>
+              <p>Casual Shoes Under ₹799</p>
+              <p>Formal Shoes Under ₹999</p>
+              <p>Sandals Under ₹799</p>
+            </div>
+
+            <!-- COLUMN 5 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Beauty & Grooming</p>
+              <p>Skincare Under ₹299</p>
+              <p>Haircare Under ₹399</p>
+              <p>Bath & Body Under ₹399</p>
+              <p>Makeup Under ₹299</p>
+              <p>Fragrances Under ₹399</p>
+            </div>
+
+            <!-- COLUMN 6 -->
+            <div>
+              <p class="font-bold text-teal-600 mb-2">Accessories</p>
+              <p>Jewellery Under ₹299</p>
+              <p>Handbags Under ₹499</p>
+              <p>Clutches Under ₹799</p>
+              <p>Backpacks Under ₹599</p>
+              <p>Wallets Under ₹499</p>
+              <p>Belts Under ₹799</p>
+              <p>Caps Under ₹899</p>
+            </div>
+
+          </div>
+        </a>
+      </div>
+      <!-- ================= STUDIO ================= -->
+      <div class="relative group">
+
+        <!-- LABEL -->
+        <a href="/products"
+          class="hover:text-pink-600 font-semibold flex items-center gap-1">
+          STUDIO
+          <span class="text-[10px] bg-pink-600 text-white px-1.5 py-0.5 rounded">
+            NEW
+          </span>
+        </a>
+
+        <!-- DROPDOWN -->
+        <a href="/products"
+          class="absolute left-0 top-full hidden group-hover:block
+                  bg-white shadow-xl border w-[420px] p-6 z-50">
+
+          <div class="grid grid-cols-2 gap-6 text-sm pointer-events-none">
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Trends</p>
+              <p>Latest Fashion</p>
+              <p>Celebrity Looks</p>
+              <p>Street Style</p>
+              <p>Seasonal Picks</p>
+            </div>
+
+            <div>
+              <p class="font-bold text-pink-600 mb-2">Inspiration</p>
+              <p>Outfit Ideas</p>
+              <p>Office Wear</p>
+              <p>Party Looks</p>
+              <p>College Style</p>
+            </div>
+
+          </div>
+
+        </a>
+      </div>
+
+
+    </div>
+
+
+
+    <!-- ================= SEARCH ================= -->
+    <div class="flex-1">
+      <div class="bg-gray-100 rounded-md flex items-center px-4 py-2">
+
+        🔍
+
+        <input id="searchBox"
+               placeholder="Search for products, brands and more"
+               class="bg-transparent w-full ml-2 outline-none text-sm">
+      </div>
+    </div>
+
+
+
+    <!-- ================= RIGHT ICONS ================= -->
+    <div class="flex items-center gap-8 text-xs font-medium">
+
+      <!-- ================= PROFILE ================= -->
+      <div class="relative group">
+
+        <div class="flex flex-col items-center cursor-pointer hover:text-pink-600">
+          👤
+          <span id="profileLabel">Profile</span>
+        </div>
+
+        <div class="absolute right-0 top-full hidden group-hover:block
+                    bg-white shadow-2xl border rounded-md w-72 p-5 z-50">
+
+          <div class="mb-4">
+            <p id="welcomeText" class="font-semibold">Welcome</p>
+            <p class="text-xs text-gray-500">
+              To access account and manage orders
+            </p>
+          </div>
+
+          <!-- LOGIN -->
+          <a id="loginBtn"
+             href="/login/"
+             class="block text-center border border-pink-600 text-pink-600
+                    py-2 rounded font-semibold mb-3 hover:bg-pink-50">
+            LOGIN / SIGNUP
+          </a>
+
+          <!-- LOGOUT -->
+          <button id="logoutBtn"
+            class="hidden w-full bg-pink-600 text-white py-2 rounded font-semibold mb-3">
+            Logout
+          </button>
+
+          <hr class="my-3">
+
+          <div class="space-y-2 text-sm">
+            <a href="/orders/" class="block hover:text-pink-600">Orders</a>
+            <a href="/wishlist/" class="block hover:text-pink-600">Wishlist</a>
+            <a href="#" class="block hover:text-pink-600">Gift Cards</a>
+            <a href="#" class="block hover:text-pink-600">Contact Us</a>
+            <a href="#" class="block hover:text-pink-600">Myntra Credit</a>
+            <a href="#" class="block hover:text-pink-600">Coupons</a>
+            <a href="#" class="block hover:text-pink-600">Saved Cards</a>
+            <a href="/checkout/" class="block hover:text-pink-600">Saved Addresses</a>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ================= WISHLIST ================= -->
+      <a href="/wishlist/" class="flex flex-col items-center hover:text-pink-600">
+        ❤️
+        <span>Wishlist</span>
+      </a>
+
+
+
+      <!-- ================= BAG ================= -->
+      <a href="/cart/" class="flex flex-col items-center hover:text-pink-600">
+        🛍️
+        <span>Bag (<span id="cartCount">0</span>)</span>
+      </a>
+
+    </div>
+  </div>
+</nav>
+
+
+
+
+<!-- PAGE CONTENT -->
+<div class="max-w-7xl mx-auto p-6">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- =========================
+     FOOTER (MYNTRA STYLE)
+========================= -->
+<footer class="bg-gray-50 border-t mt-10">
+  <div class="max-w-7xl mx-auto px-6 py-10 text-sm text-gray-700">
+
+    <!-- Top Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+
+      <!-- ONLINE SHOPPING -->
+      <div>
+        <h4 class="font-bold mb-4">ONLINE SHOPPING</h4>
+        <ul class="space-y-2 text-gray-600">
+          <li>Men</li><li>Women</li><li>Kids</li><li>Home</li><li>Beauty</li><li>Genz</li>
+          <li>Gift Cards</li><li>Myntra Insider</li>
+        </ul>
+
+        <h4 class="font-bold mt-6 mb-3">USEFUL LINKS</h4>
+        <ul class="space-y-2 text-gray-600">
+          <li>Blog</li><li>Careers</li><li>Site Map</li><li>Corporate Information</li>
+        </ul>
+      </div>
+
+      <!-- CUSTOMER POLICIES -->
+      <div>
+        <h4 class="font-bold mb-4">CUSTOMER POLICIES</h4>
+        <ul class="space-y-2 text-gray-600">
+          <li>Contact Us</li><li>FAQ</li><li>T&C</li><li>Terms Of Use</li>
+          <li>Track Orders</li><li>Shipping</li><li>Cancellation</li>
+          <li>Returns</li><li>Privacy Policy</li>
+        </ul>
+      </div>
+
+      <!-- APP + SOCIAL -->
+      <div>
+        <h4 class="font-bold mb-4">EXPERIENCE MYNTRA APP ON MOBILE</h4>
+
+        <div class="flex gap-3 mb-5">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" class="h-10">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" class="h-10">
+        </div>
+
+        <h4 class="font-bold mb-2">KEEP IN TOUCH</h4>
+        <div class="flex gap-4 text-gray-600 text-xl">
+          <span>🌐</span>
+          <span>📘</span>
+          <span>🐦</span>
+          <span>📸</span>
+        </div>
+      </div>
+
+      <!-- GUARANTEE -->
+      <div class="space-y-6">
+        <div class="flex items-start gap-3">
+          <div class="text-2xl">✔️</div>
+          <p><b>100% ORIGINAL</b> guarantee for all products</p>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="text-2xl">🔄</div>
+          <p><b>Return within 14 days</b> of receiving your order</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPULAR SEARCHES -->
+    <div class="mt-10 border-t pt-6 text-gray-600 text-xs leading-6">
+      <h4 class="font-bold mb-2 text-gray-800">POPULAR SEARCHES</h4>
+      Makeup | Dresses For Girls | T-Shirts | Sandals | Headphones | Babydolls |
+      Blazers For Men | Handbags | Ladies Watches | Bags | Sport Shoes | Puma Shoes |
+      Reebok Shoes | Wallets | Tops | Earrings | Fastrack Watches | Kurtis | Nike |
+      Smart Watches | Titan Watches | Designer Blouse | Gowns | Rings | Cricket Shoes
+    </div>
+
+    <!-- ADDRESS + COPYRIGHT -->
+    <div class="mt-8 border-t pt-6 flex flex-col md:flex-row justify-between text-xs text-gray-600 gap-6">
+
+      <div>
+        <h4 class="font-bold mb-2 text-gray-800">Registered Office Address</h4>
+        Buildings Alyssa,<br>
+        Begonia and Clover situated in Embassy Tech Village,<br>
+        Outer Ring Road, Devarabeesanahalli Village,<br>
+        Bengaluru – 560103, India
+      </div>
+
+      <div class="text-right">
+        CIN: U72300KA2007PTC041799<br>
+        Telephone: +91-80-61561999
+      </div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center text-xs text-gray-500 mt-6">
+      © 2026 www.myntra.com. All rights reserved.
+    </div>
+
+  </div>
+  <!-- =========================
+     FOOTER EXTENDED CONTENT (LIKE MYNTRA)
+========================= -->
+<div class="max-w-7xl mx-auto px-6 py-10 text-gray-600 text-sm leading-6 space-y-6">
+
+  <div>
+    <h3 class="font-bold text-gray-800">ONLINE SHOPPING MADE EASY AT MYNTRA</h3>
+    <p>
+      If you would like to experience the best of online shopping for men, women and kids in India, you are at the right place.
+      Myntra is the ultimate destination for fashion and lifestyle, being host to a wide array of merchandise including clothing,
+      footwear, accessories, jewellery, personal care products and more. It is time to redefine your style statement with our
+      treasure-trove of trendy items.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-gray-800">BEST ONLINE SHOPPING SITE IN INDIA FOR FASHION</h3>
+    <p>
+      Myntra offers you the ideal combination of fashion and functionality for men, women and kids. Whether it is clothing,
+      footwear or accessories, you will find everything to match your style. Our collections are curated to suit every occasion.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-gray-800">MYNTRA INSIDER</h3>
+    <p>
+      Every online shopping experience is precious. Myntra Insider is a loyalty program that rewards its customers with insider
+      points, exclusive offers, early access to sales, and special perks.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-gray-800">MYNTRA APP</h3>
+    <p>
+      Myntra’s app is designed to offer a smooth and personalized shopping experience. Get access to priority delivery, early sales,
+      exclusive deals and more by downloading the Myntra app on Android or iOS.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-gray-800">HISTORY OF MYNTRA</h3>
+    <p>
+      Myntra began its journey in 2007 and has grown to become India’s leading fashion destination. With a strong customer base and
+      a wide brand network, Myntra continues to redefine online fashion shopping in India.
+    </p>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-gray-800">SHOP ONLINE AT MYNTRA WITH COMPLETE CONVENIENCE</h3>
+    <p>
+      Enjoy hassle-free online shopping with easy navigation, size guides, product information, high-quality images and flexible
+      payment options. Myntra ensures convenience from browsing to doorstep delivery.
+    </p>
+  </div>
+
+</div>
+
+</footer>
+
+
+<script>
+// ------------------------------
+// LOGIN / LOGOUT
+// ------------------------------
+
+const token = localStorage.getItem("access");
+const token = localStorage.getItem("access");
+
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const welcomeText = document.getElementById("welcomeText");
+const profileLabel = document.getElementById("profileLabel");
+
+if (token) {
+  loginBtn.classList.add("hidden");
+  logoutBtn.classList.remove("hidden");
+  welcomeText.innerText = "Welcome Back";
+  profileLabel.innerText = "Account";
+
+  logoutBtn.onclick = () => {
+    localStorage.clear();
+    location.href = "/";
+  };
+}
+
+// Refresh lucide icons
+lucide.createIcons();
+
+// ------------------------------
+// CART COUNT
+// ------------------------------
+function updateCartCount() {
+  if (!token) return;
+
+  fetch("/api/cart-count/", {
+    headers: { Authorization: "Bearer " + token }
+  })
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById("cartCount").innerText = d.count;
+  });
+}
+updateCartCount();
+
+// ------------------------------
+// WISHLIST FUNCTION (call from buttons)
+// ------------------------------
+function addToWishlist(product_id) {
+    const token = localStorage.getItem("access");
+
+    if (!token) {
+        alert("Login first");
+        window.location.href = "/login/";
+        return;
+    }
+
+    fetch("/api/wishlist/add/", {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ product_id: product_id })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message || "Added to wishlist"))
+    .catch(() => alert("Wishlist error"));
+}
+</script>
+
+<!-- Activate Lucide Icons -->
+<script>
+  lucide.createIcons();
+</script>
+
+<script>
+const token = localStorage.getItem("access");
+
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const welcomeText = document.getElementById("welcomeText");
+const profileLabel = document.getElementById("profileLabel");
+
+if (token) {
+  loginBtn.classList.add("hidden");
+  logoutBtn.classList.remove("hidden");
+  welcomeText.innerText = "Welcome Back";
+  profileLabel.innerText = "Account";
+
+  logoutBtn.onclick = () => {
+    localStorage.clear();
+    location.href = "/";
+  };
+}
+
+
+/* CART COUNT */
+function updateCartCount() {
+  if (!token) return;
+
+  fetch("/api/cart-count/", {
+    headers: { Authorization: "Bearer " + token }
+  })
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById("cartCount").innerText = d.count;
+  });
+}
+updateCartCount();
+</script>
+
+</body>
+</html>

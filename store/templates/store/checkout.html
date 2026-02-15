@@ -1,0 +1,206 @@
+{% extends "store/base.html" %}
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">Checkout</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+  <!-- LEFT -->
+  <div class="md:col-span-2 space-y-6">
+
+    <!-- ADDRESS SECTION -->
+    <div class="bg-white p-4 shadow rounded">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-semibold">Select Delivery Address</h3>
+        <button onclick="toggleForm()" class="text-pink-600 text-sm">+ Add New</button>
+      </div>
+      <div id="addressList" class="space-y-3"></div>
+    </div>
+
+    <!-- ADD ADDRESS FORM -->
+    <div id="addressForm" class="bg-white p-4 shadow rounded hidden">
+      <h3 class="font-semibold mb-3">Add New Address</h3>
+
+      <input id="full_name" placeholder="Full Name" class="border p-2 w-full mb-2 rounded">
+      <input id="phone" placeholder="Phone" class="border p-2 w-full mb-2 rounded">
+      <textarea id="address_line" placeholder="Address" class="border p-2 w-full mb-2 rounded"></textarea>
+      <input id="city" placeholder="City" class="border p-2 w-full mb-2 rounded">
+      <input id="state" placeholder="State" class="border p-2 w-full mb-2 rounded">
+      <input id="pincode" placeholder="Pincode" class="border p-2 w-full mb-2 rounded">
+
+      <button onclick="saveAddress()"
+        class="bg-pink-600 text-white px-4 py-2 rounded">
+        Save Address
+      </button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="bg-white p-4 shadow rounded h-fit">
+    <h3 class="font-semibold mb-3">Order Summary</h3>
+    <div id="orderSummary"></div>
+
+    <button onclick="goToPayment()"
+      class="bg-pink-600 text-white w-full py-2 rounded mt-4">
+      Continue to Payment
+    </button>
+  </div>
+
+</div>
+
+<script>
+let selectedAddress = null;
+const token = localStorage.getItem("access");
+
+/* ---------------- LOAD ADDRESSES ---------------- */
+function loadAddresses(){
+  fetch("/api/addresses/",{
+    headers:{ Authorization:"Bearer "+token }
+  })
+  .then(r=>r.json())
+  .then(data=>{
+    const div = document.getElementById("addressList");
+
+    if(!data.length){
+      div.innerHTML="<p class='text-gray-500'>No saved addresses</p>";
+      return;
+    }
+
+    div.innerHTML = data.map(a=>`
+      <div id="addr-${a.id}" onclick="selectAddress(${a.id})"
+        class="border p-3 rounded cursor-pointer hover:border-pink-600">
+        <p class="font-semibold">${a.full_name} (${a.phone})</p>
+        <p class="text-gray-600">${a.address_line}</p>
+        <p class="text-gray-600">${a.city}, ${a.state} - ${a.pincode}</p>
+      </div>
+    `).join("");
+  });
+}
+
+/* ---------------- SELECT ADDRESS ---------------- */
+function selectAddress(id){
+  selectedAddress = id;
+  document.querySelectorAll("[id^='addr-']")
+    .forEach(e=>e.classList.remove("border-pink-600"));
+  document.getElementById("addr-"+id).classList.add("border-pink-600");
+}
+
+/* ---------------- TOGGLE FORM ---------------- */
+function toggleForm(){
+  document.getElementById("addressForm").classList.toggle("hidden");
+}
+
+/* ---------------- SAVE ADDRESS ---------------- */
+function saveAddress(){
+  fetch("/api/addresses/add/",{
+    method:"POST",
+    headers:{
+      Authorization:"Bearer "+token,
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      full_name:full_name.value,
+      phone:phone.value,
+      address_line:address_line.value,
+      city:city.value,
+      state:state.value,
+      pincode:pincode.value
+    })
+  }).then(()=>{
+    toggleForm();
+    loadAddresses();
+  });
+}
+
+/* ---------------- LOAD SUMMARY ---------------- */
+function loadSummary(){
+
+  fetch("/api/cart/view/",{
+    headers:{ Authorization:"Bearer "+token }
+  })
+  .then(r=>r.json())
+  .then(items=>{
+
+    const div = document.getElementById("orderSummary");
+
+    if(!items.length){
+      div.innerHTML="<p class='text-gray-500'>Your cart is empty</p>";
+      return;
+    }
+
+    let total = 0;
+
+    div.innerHTML = items.map(i=>{
+      const price = parseFloat(i.product.price);
+      const qty = i.quantity;
+      const sub = price * qty;
+      total += sub;
+
+      return `
+      <div class="border-b pb-3 mb-3">
+
+        <div class="flex justify-between font-medium">
+          <span>${i.product.name}</span>
+          <span>₹${sub.toFixed(2)}</span>
+        </div>
+
+        <div class="flex justify-between items-center mt-2">
+
+          <div class="flex items-center gap-3 border rounded px-2">
+            <button onclick="updateQty(${i.id}, ${qty-1})"
+              class="px-3 text-lg font-bold">−</button>
+
+            <span>${qty}</span>
+
+            <button onclick="updateQty(${i.id}, ${qty+1})"
+              class="px-3 text-lg font-bold">+</button>
+          </div>
+
+          <span class="text-sm text-gray-500">₹${price} each</span>
+        </div>
+
+      </div>
+      `;
+    }).join("") + `
+      <div class="flex justify-between font-bold text-lg pt-2">
+        <span>Total</span>
+        <span>₹${total.toFixed(2)}</span>
+      </div>
+    `;
+  });
+}
+
+/* ---------------- UPDATE QTY ---------------- */
+function updateQty(itemId, qty){
+  if(qty < 1) return;
+
+  fetch("/api/cart/update/",{
+    method:"POST",
+    headers:{
+      Authorization:"Bearer "+token,
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      item_id:itemId,
+      quantity:qty
+    })
+  }).then(loadSummary);
+}
+
+/* ---------------- PAYMENT ---------------- */
+function goToPayment(){
+  if(!selectedAddress){
+    alert("Please select address");
+    return;
+  }
+  localStorage.setItem("selected_address", selectedAddress);
+  location.href="/payment/";
+}
+
+/* INIT */
+loadAddresses();
+loadSummary();
+</script>
+
+{% endblock %}

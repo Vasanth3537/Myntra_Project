@@ -1,0 +1,171 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+    <!-- LEFT: IMAGE GALLERY -->
+    <div class="grid grid-cols-2 gap-3" id="imageGallery"></div>
+
+    <!-- RIGHT: PRODUCT INFO -->
+    <div>
+
+      <p id="brand" class="text-gray-500 font-semibold text-lg"></p>
+      <h1 id="name" class="text-2xl font-bold mb-2"></h1>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span class="bg-green-600 text-white text-sm px-2 py-1 rounded">4.4 ★</span>
+        <span class="text-sm text-gray-500">79 Ratings</span>
+      </div>
+
+      <!-- PRICE -->
+      <div class="mb-4">
+        <span id="price" class="text-2xl font-bold"></span>
+        <span class="line-through text-gray-400 ml-2">₹3999</span>
+        <span class="text-orange-500 font-semibold ml-2">(88% OFF)</span>
+      </div>
+
+      <p class="text-sm text-gray-600 mb-4">inclusive of all taxes</p>
+
+      <!-- SIZE SELECT -->
+      <h3 class="font-semibold mb-2">SELECT SIZE</h3>
+      <div id="sizes" class="flex gap-3 mb-6"></div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="flex gap-4 mb-8">
+        <button id="addBtn"
+          disabled
+          class="flex-1 bg-pink-600 text-white py-3 rounded font-semibold disabled:bg-gray-300">
+          ADD TO BAG
+        </button>
+
+        <button onclick="addToWishlist()"
+          class="border px-6 rounded font-semibold hover:bg-gray-100">
+          🤍 WISHLIST
+        </button>
+      </div>
+
+      <!-- DELIVERY -->
+      <div class="border-t pt-5 space-y-3 text-sm text-gray-700">
+        <p>🚚 Delivery by <b>Tomorrow</b></p>
+        <p>💰 Pay on Delivery available</p>
+        <p>↩️ Easy 7 days return available</p>
+        <p>✅ 100% Original Products</p>
+      </div>
+
+      <!-- PRODUCT DETAILS -->
+      <div class="border-t mt-6 pt-6">
+        <h3 class="font-bold mb-2">PRODUCT DETAILS</h3>
+        <p id="desc" class="text-gray-600 text-sm leading-relaxed"></p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+let selectedVariant = null;
+const productId = window.location.pathname.split("/")[2];
+
+// ---------------- FETCH PRODUCT ----------------
+fetch(`/api/products/${productId}/`)
+.then(res => res.json())
+.then(p => {
+
+  document.getElementById("name").innerText = p.name;
+  document.getElementById("brand").innerText = p.brand?.name || "";
+  document.getElementById("price").innerText = "₹" + p.price;
+  document.getElementById("desc").innerText = p.description;
+
+  // Images
+  const gallery = document.getElementById("imageGallery");
+  gallery.innerHTML = "";
+  p.images?.forEach(img => {
+    gallery.innerHTML += `
+      <img src="${img.image}" class="rounded shadow object-cover w-full h-[350px]" />
+    `;
+  });
+
+  // Sizes
+  const sizes = document.getElementById("sizes");
+  sizes.innerHTML = "";
+  p.variants.forEach(v => {
+    sizes.innerHTML += `
+      <button onclick="selectSize(${v.id}, this)"
+        class="border px-4 py-2 rounded-full hover:border-pink-600">
+        ${v.size}
+      </button>`;
+  });
+
+});
+
+// ---------------- SELECT SIZE ----------------
+function selectSize(variantId, btn) {
+  selectedVariant = variantId;
+
+  document.querySelectorAll("#sizes button").forEach(b => {
+    b.classList.remove("border-pink-600", "bg-pink-50");
+  });
+
+  btn.classList.add("border-pink-600", "bg-pink-50");
+  document.getElementById("addBtn").disabled = false;
+}
+
+// ---------------- ADD TO CART ----------------
+document.getElementById("addBtn").onclick = function() {
+  const token = localStorage.getItem("access");
+
+  if (!token) {
+    window.location.href = "/login/";
+    return;
+  }
+
+  if (!selectedVariant) {
+    alert("Please select size first");
+    return;
+  }
+
+  fetch("/api/cart/add/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({
+      variant_id: selectedVariant,
+      quantity: 1
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.error) {
+      alert(data.error);
+    } else {
+      alert("Added to Bag");
+      window.location.href = "/cart/";
+    }
+  })
+  .catch(() => alert("Something went wrong"));
+};
+
+// ---------------- WISHLIST ----------------
+function addToWishlist() {
+  const token = localStorage.getItem("access");
+  if (!token) return window.location.href = "/login/";
+
+  fetch("/api/wishlist/add/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ product_id: productId })
+  })
+  .then(res => res.json())
+  .then(() => alert("Wishlisted ❤️"));
+}
+</script>
+
+{% endblock %}

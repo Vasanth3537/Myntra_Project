@@ -1,0 +1,155 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto p-6">
+  <h2 class="text-2xl font-bold mb-6">Payment</h2>
+
+  <div class="bg-white p-6 shadow rounded space-y-4">
+
+    <label class="flex gap-2">
+      <input type="radio" name="payment" value="COD" checked>
+      Cash on Delivery
+    </label>
+
+    <label class="flex gap-2">
+      <input type="radio" name="payment" value="ONLINE">
+      UPI / Card / Netbanking
+    </label>
+
+    <button onclick="placeOrder()"
+      class="bg-pink-600 text-white px-6 py-2 rounded">
+      Confirm Order
+    </button>
+
+    <p id="msg" class="font-semibold mt-3"></p>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function placeOrder() {
+  const token = localStorage.getItem("access");
+  const addressId = localStorage.getItem("selected_address");
+  const msg = document.getElementById("msg");
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+
+  if (!addressId) {
+    alert("Select address first");
+    window.location.href = "/checkout/";
+    return;
+  }
+
+  // COD FLOW
+  if (payment === "COD") {
+    placeCOD(addressId);
+    return;
+  }
+
+  // ONLINE FLOW → create Razorpay order
+  fetch("/api/payment/create/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ address_id: addressId })
+  })
+  .then(res => res.json())
+  .then(data => {
+    openRazorpay(data, addressId);
+  });
+}
+
+
+function openRazorpay(data, addressId) {
+  var options = {
+    "key": data.key,
+    "amount": data.amount,
+    "currency": "INR",
+    "name": "Myntra Clone",
+    "description": "Order Payment",
+    "order_id": data.razorpay_order_id,
+
+    "handler": function (response) {
+      verifyPayment(response, addressId);
+    },
+
+    "theme": {
+      "color": "#ec4899"
+    }
+  };
+
+  var rzp = new Razorpay(options);
+  rzp.open();
+}
+
+
+function verifyPayment(response, addressId) {
+  const token = localStorage.getItem("access");
+  const msg = document.getElementById("msg");
+
+  fetch("/api/payment/verify/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      razorpay_order_id: response.razorpay_order_id,
+      razorpay_payment_id: response.razorpay_payment_id,
+      razorpay_signature: response.razorpay_signature,
+      address_id: addressId
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      msg.innerText = "Payment successful! Order placed.";
+      msg.className = "text-green-600";
+      localStorage.removeItem("selected_address");
+
+      setTimeout(() => {
+        window.location.href = "/orders/";
+      }, 800);
+    } else {
+      msg.innerText = data.error || "Payment failed";
+      msg.className = "text-red-600";
+    }
+  });
+}
+
+
+function placeCOD(addressId) {
+  const token = localStorage.getItem("access");
+  const msg = document.getElementById("msg");
+
+  fetch("/api/order/place/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      address_id: addressId,
+      payment_method: "COD"
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      msg.innerText = "Order placed successfully!";
+      msg.className = "text-green-600";
+      localStorage.removeItem("selected_address");
+
+      setTimeout(() => {
+        window.location.href = "/orders/";
+      }, 800);
+    } else {
+      msg.innerText = data.error || "Order failed";
+      msg.className = "text-red-600";
+    }
+  });
+}
+</script>
+{% endblock %}

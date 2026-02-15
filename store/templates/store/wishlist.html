@@ -1,0 +1,126 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-6">My Wishlist</h2>
+
+<div id="wishlist" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+
+<script>
+// -------------------------
+// LOAD WISHLIST
+// -------------------------
+async function loadWishlist() {
+    const token = localStorage.getItem("access");
+
+    if (!token) {
+        alert("Please login first");
+        window.location.href = "/login/";
+        return;
+    }
+
+    try {
+        const res = await fetch("/api/wishlist/", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (res.status === 401) {
+            alert("Session expired. Please login again.");
+            localStorage.removeItem("access");
+            window.location.href = "/login/";
+            return;
+        }
+
+        const data = await res.json();
+        renderWishlist(data);
+
+    } catch (err) {
+        alert("Failed to load wishlist");
+        console.error(err);
+    }
+}
+
+loadWishlist();
+
+
+// -------------------------
+// RENDER WISHLIST
+// -------------------------
+function renderWishlist(items) {
+    const container = document.getElementById("wishlist");
+    let html = "";
+
+    if (!items || items.length === 0) {
+        container.innerHTML = `<p class="col-span-4 text-center text-gray-500">Your wishlist is empty</p>`;
+        return;
+    }
+
+    items.forEach(item => {
+        const p = item.product || {};
+
+        const image = p.image || "https://via.placeholder.com/300x400?text=No+Image";
+        const name = p.name || "Product";
+        const price = p.price || "";
+        const productId = p.id;
+
+        html += `
+        <div class="bg-white shadow rounded-lg p-4">
+
+            <img src="${image}" 
+                 class="h-48 w-full object-cover rounded mb-3" />
+
+            <h3 class="font-semibold">${name}</h3>
+            <p class="font-bold mt-1">₹${price}</p>
+
+            <div class="flex gap-2 mt-3">
+                <button onclick="goToProduct(${productId})"
+                    class="flex-1 bg-pink-600 text-white py-2 rounded text-sm hover:bg-pink-700">
+                    Select Size
+                </button>
+
+                <button onclick="removeWishlist(${productId})"
+                    class="border px-3 rounded hover:bg-gray-100">
+                    ❌
+                </button>
+            </div>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+
+// -------------------------
+// REMOVE FROM WISHLIST
+// -------------------------
+async function removeWishlist(product_id) {
+    const token = localStorage.getItem("access");
+
+    try {
+        await fetch("/api/wishlist/remove/", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ product_id })
+        });
+
+        loadWishlist();
+    } catch {
+        alert("Failed to remove item");
+    }
+}
+
+
+// -------------------------
+// MOVE USER TO PRODUCT PAGE (CORRECT FLOW)
+// -------------------------
+function goToProduct(product_id) {
+    window.location.href = `/product/${product_id}/`;
+}
+</script>
+
+{% endblock %}

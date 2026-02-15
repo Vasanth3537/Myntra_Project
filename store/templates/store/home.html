@@ -1,0 +1,1151 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<!-- =========================
+     MYNTRA STYLE HERO SLIDER
+========================= -->
+<div class="relative w-full h-[380px] overflow-hidden rounded-lg mb-8">
+
+  <div id="slider" class="flex transition-transform duration-700 ease-in-out h-full">
+
+    <!-- Slide 1 -->
+    <div class="relative min-w-full h-full">
+      <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?q=80&w=1600"
+           class="absolute inset-0 w-full h-full object-cover">
+
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <div class="absolute right-20 top-1/2 -translate-y-1/2 text-white space-y-4">
+        <p class="text-lg font-semibold bg-pink-600 inline-block px-4 py-1 rounded">FLAT 25% OFF</p>
+        <h2 class="text-5xl font-extrabold">Trending Styles</h2>
+        <p class="text-xl">Under ₹999</p>
+        <a href="/products/" class="inline-block bg-white text-black px-6 py-3 rounded font-semibold hover:bg-gray-200">
+        SHOP NOW →
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="relative min-w-full h-full">
+      <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600"
+           class="absolute inset-0 w-full h-full object-cover">
+
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <div class="absolute left-20 top-1/2 -translate-y-1/2 text-white space-y-4">
+        <p class="text-lg font-semibold bg-purple-600 inline-block px-4 py-1 rounded">NEW ARRIVALS</p>
+        <h2 class="text-5xl font-extrabold">Gen-Z Fashion</h2>
+        <p class="text-xl">Starting ₹499</p>
+        <a href="/products/" class="inline-block bg-white text-black px-6 py-3 rounded font-semibold hover:bg-gray-200">
+        EXPLORE →
+        </a>
+
+
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="relative min-w-full h-full">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600"
+           class="absolute inset-0 w-full h-full object-cover">
+
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <div class="absolute right-20 top-1/2 -translate-y-1/2 text-white space-y-4">
+        <p class="text-lg font-semibold bg-green-600 inline-block px-4 py-1 rounded">LIMITED TIME</p>
+        <h2 class="text-5xl font-extrabold">Mega Sale</h2>
+        <p class="text-xl">Up to 60% Off</p>
+        <a href="/products/" class="inline-block bg-white text-black px-6 py-3 rounded font-semibold hover:bg-gray-200">
+        GRAB DEALS →
+        </a>
+
+
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="relative min-w-full h-full">
+      <img src="https://images.unsplash.com/photo-1520974735194-6c9bcbf0e64c?q=80&w=1600"
+           class="absolute inset-0 w-full h-full object-cover">
+
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <div class="absolute left-20 top-1/2 -translate-y-1/2 text-white space-y-4">
+        <p class="text-lg font-semibold bg-yellow-500 text-black inline-block px-4 py-1 rounded">BESTSELLERS</p>
+        <h2 class="text-5xl font-extrabold">Everyday Essentials</h2>
+        <p class="text-xl">Under ₹799</p>
+        <a href="/products/" class="inline-block bg-white text-black px-6 py-3 rounded font-semibold hover:bg-gray-200">
+        SHOP PICKS →
+        </a>
+
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Dots -->
+  <div class="absolute bottom-4 w-full flex justify-center gap-2">
+    <span class="dot w-2.5 h-2.5 bg-white rounded-full opacity-100"></span>
+    <span class="dot w-2.5 h-2.5 bg-white rounded-full opacity-50"></span>
+    <span class="dot w-2.5 h-2.5 bg-white rounded-full opacity-50"></span>
+    <span class="dot w-2.5 h-2.5 bg-white rounded-full opacity-50"></span>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-6">
+
+
+<!-- =========================
+     RISING STARS SECTION
+========================= -->
+<div class="mb-10">
+
+  <h2 class="text-2xl font-bold tracking-widest mb-4">RISING STARS</h2>
+
+  <div class="relative overflow-hidden">
+
+    <!-- Slider Track -->
+    <div id="risingSlider" class="flex transition-transform duration-500 ease-in-out">
+
+<!-- Slide 1 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <!-- Card 1 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Rare Rabbit</p>
+      <p class="text-sm text-gray-600">Min. 50% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 2 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Snitch</p>
+      <p class="text-sm text-gray-600">Min. 60% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 3 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Powerlook</p>
+      <p class="text-sm text-gray-600">Min. 60% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 4 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">FableStreet</p>
+      <p class="text-sm text-gray-600">Min. 50% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 5 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Globus</p>
+      <p class="text-sm text-gray-600">Min. 40% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 6 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Urbanano</p>
+      <p class="text-sm text-gray-600">Min. 30% Off</p>
+    </div>
+  </a>
+
+</div>
+
+<!-- Slide 2 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <!-- Card 1 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Tokyo Talkies</p>
+      <p class="text-sm text-gray-600">Min. 60% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 2 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Sassafras</p>
+      <p class="text-sm text-gray-600">Min. 55% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 3 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">BerryLush</p>
+      <p class="text-sm text-gray-600">Min. 65% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 4 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Street 9</p>
+      <p class="text-sm text-gray-600">Min. 50% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 5 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Denison</p>
+      <p class="text-sm text-gray-600">Min. 60% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 6 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Biba</p>
+      <p class="text-sm text-gray-600">Min. 45% Off</p>
+    </div>
+  </a>
+
+</div>
+<!-- Slide 3 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <!-- Card 1 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Highlander</p>
+      <p class="text-sm text-gray-600">Min. 70% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 2 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Ketch</p>
+      <p class="text-sm text-gray-600">Min. 65% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 3 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Tokyo Talkies</p>
+      <p class="text-sm text-gray-600">Min. 60% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 4 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Sassafras</p>
+      <p class="text-sm text-gray-600">Min. 55% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 5 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Dennis Lingo</p>
+      <p class="text-sm text-gray-600">Min. 50% Off</p>
+    </div>
+  </a>
+
+  <!-- Card 6 -->
+  <a href="/products/" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-3 text-center border-t">
+      <p class="font-semibold">Berrylush</p>
+      <p class="text-sm text-gray-600">Min. 45% Off</p>
+    </div>
+  </a>
+
+</div>
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-2 mt-4">
+      <span class="r-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="r-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="r-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- =========================
+     LUXE DEALS SECTION
+========================= -->
+<div class="mb-12">
+
+  <h2 class="text-2xl font-bold tracking-widest mb-4">
+    LUXE GRAND REDUCTION DEALS
+  </h2>
+
+  <div class="relative overflow-hidden">
+
+    <div id="luxeSlider" class="flex transition-transform duration-500 ease-in-out">
+
+<!-- Slide 1 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Urban Fits</p>
+      <p class="font-semibold text-sm">UP TO 40% OFF</p>
+    </div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Sneaker Drop</p>
+      <p class="font-semibold text-sm">MIN 35% OFF</p>
+    </div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Premium Styles</p>
+      <p class="font-semibold text-sm">UP TO 50% OFF</p>
+    </div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Luxury Picks</p>
+      <p class="font-semibold text-sm">MIN 45% OFF</p>
+    </div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Street Wear</p>
+      <p class="font-semibold text-sm">UP TO 60% OFF</p>
+    </div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900" class="h-80 w-full object-cover">
+    <div class="text-center p-2 border-t">
+      <p class="text-sm">Modern Classics</p>
+      <p class="font-semibold text-sm">MIN 30% OFF</p>
+    </div>
+  </a>
+
+</div>
+
+
+<!-- Slide 2 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 40% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 45% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 50% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 35% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 55% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520974735194-6c9bcbf0e64c?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">FLAT 60% OFF</div>
+  </a>
+
+</div>
+
+<!-- Slide 3 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 30% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520975867597-0f6d76b5a6c5?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 35% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 40% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 45% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 50% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white shadow-sm overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=900"
+         class="h-72 w-full object-cover">
+    <div class="p-2 text-center text-sm font-semibold border-t">MIN 55% OFF</div>
+  </a>
+
+</div>
+
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-2 mt-3">
+      <span class="l-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="l-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="l-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+    </div>
+
+  </div>
+</div>
+<!-- =========================
+     GRAND GLOBAL BRANDS
+========================= -->
+<div class="mb-12">
+
+  <h2 class="text-2xl font-bold tracking-widest mb-4">
+    GRAND GLOBAL BRANDS
+  </h2>
+
+  <div class="relative overflow-hidden">
+
+    <div id="globalSlider" class="flex transition-transform duration-500 ease-in-out">
+
+<div class="min-w-full grid grid-cols-6 gap-4">
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 50% OFF</div>
+  </a>
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 45% OFF</div>
+  </a>
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd47" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">FLAT 40% OFF</div>
+  </a>
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 55% OFF</div>
+  </a>
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">MIN 35% OFF</div>
+  </a>
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 60% OFF</div>
+  </a>
+</div>
+
+
+<!-- Slide 2 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">FLAT 40% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">MIN 35% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 55% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520975698519-59cdd1c02c62" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">FLAT 45% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1514996937319-344454492b37" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">MIN 30% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 60% OFF</div>
+  </a>
+
+</div>
+
+<!-- Slide 3 -->
+<div class="min-w-full grid grid-cols-6 gap-4">
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1520975867597-0f6d76b5a6c5" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">MIN 30% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 50% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">FLAT 35% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">MIN 40% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">UP TO 65% OFF</div>
+  </a>
+
+  <a href="/products/" class="block bg-white overflow-hidden hover:shadow-lg transition">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9" class="h-72 w-full object-cover">
+    <div class="p-2 text-center font-semibold border-t">FLAT 50% OFF</div>
+  </a>
+
+</div>
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-2 mt-3">
+      <span class="g-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="g-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+      <span class="g-dot w-2 h-2 bg-gray-400 rounded-full"></span>
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================
+     SHOP BY CATEGORY
+========================= -->
+<div class="mb-12">
+  <h2 class="text-2xl font-bold tracking-widest mb-6">
+    SHOP BY CATEGORY
+  </h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+    <!-- CARD -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Ethnic Wear</p>
+        <p class="text-sm">50–80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">WFH Casual Wear</p>
+        <p class="text-sm">40–80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Activewear</p>
+        <p class="text-sm">30–70% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Western Wear</p>
+        <p class="text-sm">40–80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Sportswear</p>
+        <p class="text-sm">30–80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Beauty & Makeup</p>
+        <p class="text-sm">UP TO 60% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 1 Ethnic -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1618354691373-6f5a6d8cfc0f?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Ethnic Wear</p><p class="text-sm">50–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 2 WFH -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">WFH Casual Wear</p><p class="text-sm">40–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 3 Activewear -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Activewear</p><p class="text-sm">30–70% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 4 Western -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Western Wear</p><p class="text-sm">40–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 5 Sports -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1571019613914-85f342c55f34?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Sportswear</p><p class="text-sm">30–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 6 Beauty -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Beauty & Makeup</p><p class="text-sm">UP TO 60% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 7 Kids -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Kids Wear</p><p class="text-sm">40–70% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 8 Footwear -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Footwear</p><p class="text-sm">30–70% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 9 Bags -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Bags & Backpacks</p><p class="text-sm">30–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+    <!-- 10 Office -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Office Wear</p><p class="text-sm">40–70% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 11 Casual -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1520974735194-6c9bcbf0e64c?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Casual Styles</p><p class="text-sm">40–80% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 12 Accessories -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Accessories</p><p class="text-sm">UP TO 70% OFF</p><p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 13 Luggage -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Trolleys & Luggage</p>
+        <p class="text-sm">30–70% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 14 Flip-Flops -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1600185365483-26d7b45b3c78?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Flip-Flops</p>
+        <p class="text-sm">30–70% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 15 Backpacks -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Bags & Backpacks</p>
+        <p class="text-sm">30–80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 16 Sleepwear -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow w-full max-w-[260px]">
+        <img src="https://images.unsplash.com/photo-1583947581924-860bda6a26df?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Sleepwear</p>
+        <p class="text-sm">30–70% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 17 Eyewear -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow w-full max-w-[260px]">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Eyewear</p>
+        <p class="text-sm">UP TO 80% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+    <!-- 18 Workwear -->
+    <a href="/products/" class="group block">
+    <div class="relative overflow-hidden rounded shadow w-full max-w-[260px]">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=1200"
+            class="w-full h-[320px] object-cover group-hover:scale-105 transition">
+        <div class="absolute bottom-0 w-full bg-orange-700 text-white text-center p-3">
+        <p class="font-semibold">Workwear</p>
+        <p class="text-sm">40–70% OFF</p>
+        <p class="text-xs">Shop Now</p>
+        </div>
+    </div>
+    </a>
+
+
+</div>
+</div>
+
+
+
+
+
+
+<script>
+let allProducts = [];
+let filteredProducts = [];
+let timer = null;
+
+/* -------------------------
+   FETCH PRODUCTS
+-------------------------- */
+fetch("/api/products/")
+.then(res => res.json())
+.then(data => {
+    allProducts = data;
+    filteredProducts = data;
+    populateFilters(data);
+    renderProducts(data);
+});
+
+// Apply filters from URL
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+const search = params.get("search");
+
+if (category) {
+  document.getElementById("categoryFilter").value = category;
+}
+
+if (search) {
+  document.getElementById("searchBox").value = search;
+}
+
+if (category || search) applyFilters();
+
+
+/* -------------------------
+   RENDER PRODUCTS
+-------------------------- */
+function renderProducts(products) {
+    let html = "";
+
+    if (products.length === 0) {
+        html = `<p class="col-span-full text-center text-gray-500">No products found</p>`;
+    }
+
+    products.forEach(p => {
+        html += `
+        <div class="bg-white shadow rounded-lg overflow-hidden hover:shadow-lg transition group">
+
+            <div class="relative">
+              <img src="${p.image || ''}" 
+                   onerror="this.style.display='none'"
+                   class="h-56 w-full object-cover" />
+            </div>
+
+            <div class="p-3">
+              <a href="/product/${p.id}/">
+                <h3 class="font-semibold text-gray-800 group-hover:text-pink-600 truncate">${p.name}</h3>
+              </a>
+
+              <p class="text-sm text-gray-500">${p.brand?.name || ""}</p>
+              <p class="font-bold mt-1">₹${p.price}</p>
+
+              <div class="flex gap-2 mt-3">
+                <button onclick="addToCart(${p.variants?.[0]?.id || null})"
+                  class="flex-1 bg-pink-600 text-white py-2 rounded text-sm hover:bg-pink-700">
+                  Add
+                </button>
+
+                <button onclick="addToWishlist(${p.id})"
+                  class="border px-3 rounded hover:bg-gray-100">
+                  ❤️
+                </button>
+              </div>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("products").innerHTML = html;
+}
+
+/* -------------------------
+   DEBOUNCE SEARCH
+-------------------------- */
+function debounceSearch() {
+  clearTimeout(timer);
+  timer = setTimeout(applyFilters, 300);
+}
+
+/* -------------------------
+   FILTER LOGIC
+-------------------------- */
+function applyFilters() {
+  const q = document.getElementById("searchBox").value.toLowerCase();
+  const brand = document.getElementById("brandFilter").value;
+  const category = document.getElementById("categoryFilter").value;
+  const price = document.getElementById("priceFilter").value;
+
+  filteredProducts = allProducts.filter(p => {
+    return (
+      (p.name.toLowerCase().includes(q) || p.brand?.name?.toLowerCase().includes(q)) &&
+      (!brand || p.brand?.name === brand) &&
+      (!category || p.category?.name === category) &&
+      (!price || p.price <= price)
+    );
+  });
+
+  renderProducts(filteredProducts);
+}
+
+/* -------------------------
+   SORT
+-------------------------- */
+function sortProducts(type) {
+  let sorted = [...filteredProducts];
+
+  if (type === "low") sorted.sort((a,b)=>a.price-b.price);
+  if (type === "high") sorted.sort((a,b)=>b.price-a.price);
+
+  renderProducts(sorted);
+}
+
+/* -------------------------
+   POPULATE FILTER DROPDOWNS
+-------------------------- */
+function populateFilters(products) {
+  const brands = [...new Set(products.map(p=>p.brand?.name).filter(Boolean))];
+  const categories = [...new Set(products.map(p=>p.category?.name).filter(Boolean))];
+
+  brands.forEach(b=>{
+    brandFilter.innerHTML += `<option value="${b}">${b}</option>`;
+  });
+
+  categories.forEach(c=>{
+    categoryFilter.innerHTML += `<option value="${c}">${c}</option>`;
+  });
+}
+
+/* -------------------------
+   CART & WISHLIST SAME
+-------------------------- */
+function addToCart(variant_id) {
+  if (!variant_id) return alert("Variant not available");
+  const token = localStorage.getItem("access");
+  if (!token) return location.href="/login/";
+
+  fetch("/api/cart/add/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify({ variant_id, quantity: 1 })
+  }).then(r=>r.json()).then(d=>alert(d.message || "Added"));
+}
+
+function addToWishlist(product_id) {
+  const token = localStorage.getItem("access");
+  if (!token) return location.href="/login/";
+
+  fetch("/api/wishlist/add/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ product_id })
+  }).then(r=>r.json()).then(d=>alert(d.message || "Wishlisted"));
+}
+</script>
+
+<script>
+let index = 0;
+const slider = document.getElementById("slider");
+const dots = document.querySelectorAll(".dot");
+const total = dots.length;
+
+function showSlide(i) {
+  slider.style.transform = `translateX(-${i * 100}%)`;
+
+  dots.forEach(d => d.classList.remove("opacity-100"));
+  dots.forEach(d => d.classList.add("opacity-50"));
+  dots[i].classList.add("opacity-100");
+}
+
+function autoSlide() {
+  index = (index + 1) % total;
+  showSlide(index);
+}
+
+setInterval(autoSlide, 3000);
+</script>
+
+<script>
+let rIndex = 0;
+const rSlider = document.getElementById("risingSlider");
+const rDots = document.querySelectorAll(".r-dot");
+
+function showRising(i) {
+  rSlider.style.transform = `translateX(-${i * 100}%)`;
+
+  rDots.forEach(d => d.classList.remove("bg-gray-800"));
+  rDots.forEach(d => d.classList.add("bg-gray-400"));
+  rDots[i].classList.add("bg-gray-800");
+}
+
+setInterval(() => {
+  rIndex = (rIndex + 1) % rDots.length;
+  showRising(rIndex);
+}, 3500);
+</script>
+
+<script>
+let lIndex = 0;
+const lSlider = document.getElementById("luxeSlider");
+const lDots = document.querySelectorAll(".l-dot");
+
+function showLuxe(i) {
+  lSlider.style.transform = `translateX(-${i * 100}%)`;
+
+  lDots.forEach(d => d.classList.remove("bg-gray-800"));
+  lDots.forEach(d => d.classList.add("bg-gray-400"));
+  lDots[i].classList.add("bg-gray-800");
+}
+
+setInterval(() => {
+  lIndex = (lIndex + 1) % lDots.length;
+  showLuxe(lIndex);
+}, 4000);
+</script>
+
+<script>
+let gIndex = 0;
+const gSlider = document.getElementById("globalSlider");
+const gDots = document.querySelectorAll(".g-dot");
+
+function showGlobal(i) {
+  gSlider.style.transform = `translateX(-${i * 100}%)`;
+
+  gDots.forEach(d => d.classList.remove("bg-gray-800"));
+  gDots.forEach(d => d.classList.add("bg-gray-400"));
+  gDots[i].classList.add("bg-gray-800");
+}
+
+setInterval(() => {
+  gIndex = (gIndex + 1) % gDots.length;
+  showGlobal(gIndex);
+}, 4200);
+</script>
+
+
+
+
+{% endblock %}

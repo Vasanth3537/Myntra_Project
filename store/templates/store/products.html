@@ -1,0 +1,147 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="max-w-[1400px] mx-auto px-4 py-6">
+
+  <!-- Top bar -->
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-lg font-semibold">
+      {{ category|default:"All Products" }}
+      <span class="text-gray-500 text-sm">({{ page_obj.paginator.count }} items)</span>
+    </h1>
+
+    <select class="border px-3 py-2 text-sm rounded">
+      <option>Sort by : Recommended</option>
+      <option>Better Discount</option>
+      <option>Price Low to High</option>
+      <option>Price High to Low</option>
+    </select>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+    <!-- ================= LEFT FILTERS ================= -->
+    <aside class="hidden md:block space-y-6 text-sm">
+
+      <div>
+        <h3 class="font-semibold mb-2">CATEGORIES</h3>
+        {% for c in categories %}
+        <label class="flex gap-2">
+          <input type="checkbox"> {{ c.name }}
+        </label>
+        {% endfor %}
+      </div>
+
+      <div>
+        <h3 class="font-semibold mb-2">BRAND</h3>
+        {% for b in brands|slice:":8" %}
+        <label class="flex gap-2">
+          <input type="checkbox"> {{ b.name }}
+        </label>
+        {% endfor %}
+      </div>
+
+      <div>
+        <h3 class="font-semibold mb-2">PRICE</h3>
+        <label class="flex gap-2"><input type="radio"> Under ₹500</label>
+        <label class="flex gap-2"><input type="radio"> ₹500 - ₹1000</label>
+        <label class="flex gap-2"><input type="radio"> ₹1000+</label>
+      </div>
+
+    </aside>
+
+    <!-- ================= PRODUCTS GRID ================= -->
+    <section class="md:col-span-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+      {% for p in page_obj %}
+      <div class="group relative bg-white border rounded overflow-hidden hover:shadow">
+
+        <!-- Wishlist Icon -->
+        <button onclick="addToWishlist({{ p.id }})"
+                class="absolute top-3 right-3 z-10 bg-white p-2 rounded-full shadow hover:text-pink-600">
+          ♡
+        </button>
+
+        <!-- Product Image -->
+        <a href="{% url 'product-detail' p.id %}">
+          <div class="overflow-hidden bg-gray-100">
+            {% if p.images.first %}
+              <img src="{{ p.images.first.image.url }}"
+                   class="h-[360px] w-full object-cover group-hover:scale-105 transition duration-300">
+            {% else %}
+              <img src="https://via.placeholder.com/400x500?text=No+Image"
+                   class="h-[360px] w-full object-cover">
+            {% endif %}
+          </div>
+        </a>
+
+        <!-- Rating badge -->
+        <div class="absolute bottom-[95px] left-2 bg-white text-xs px-2 py-1 rounded shadow">
+          ⭐ 4.3 | 120
+        </div>
+
+        <!-- Product Info -->
+        <div class="p-2 space-y-1">
+          <h3 class="text-sm font-semibold truncate">{{ p.brand.name }}</h3>
+          <p class="text-sm text-gray-600 truncate">{{ p.name }}</p>
+
+          <div class="flex items-center gap-2 text-sm">
+            <span class="font-semibold">₹{{ p.price }}</span>
+            <span class="text-gray-400 line-through">₹{{ p.price|add:500 }}</span>
+            <span class="text-orange-500">(60% OFF)</span>
+          </div>
+
+          <p class="text-xs text-gray-500">Sizes: S M L XL</p>
+        </div>
+      </div>
+      {% empty %}
+        <p>No products found.</p>
+      {% endfor %}
+
+    </section>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-center gap-3 mt-10 text-sm">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1 border">Prev</a>
+    {% endif %}
+
+    <span class="px-3 py-1 bg-black text-white">{{ page_obj.number }}</span>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1 border">Next</a>
+    {% endif %}
+  </div>
+
+</div>
+
+<script>
+function addToWishlist(product_id) {
+  const token = localStorage.getItem("access");
+  if (!token) {
+    window.location.href = "/login/";
+    return;
+  }
+
+  fetch("/api/wishlist/add/", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ product_id })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.message) {
+      alert("Added to wishlist ❤️");
+    } else {
+      alert("Already in wishlist or error");
+    }
+  })
+  .catch(() => alert("Something went wrong"));
+}
+</script>
+
+{% endblock %}
